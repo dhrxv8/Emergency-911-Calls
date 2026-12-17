@@ -1,63 +1,48 @@
-# 911 Emergency Calls Exploratory Data Analysis
+# When did 911 calls peak in Montgomery County?
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
-![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-green?logo=pandas)
-![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
+I analyzed **99,492 calls** from Montgomery County, Pennsylvania. Across 183 weekdays, the busiest hour was **5–6 p.m.** with 5,024 calls. The hour before it had 4,979.
 
-## Overview
+![Weekday calls by hour. The two tallest bars are 4–5 p.m. with 4,979 calls and 5–6 p.m. with 5,024.](assets/weekday-calls.png)
 
-This project performs exploratory data analysis on 911 emergency calls from Montgomery County, Pennsylvania. The goal is to identify patterns in emergency categories, call timing, and geographic concentration using Python-based data analysis and visualization tools.
+The difference was just 45 calls, so I checked how often one hour was busier than the other. **Each led on 89 weekdays.** They tied on the other five.
 
-## Key Findings
+[Notebook](Emergency%20-%20911%20Calls.ipynb) · [Data](911.csv) · [Run it locally](#run-it-locally)
 
-- EMS calls account for the highest volume, followed by Traffic and Fire incidents.
-- Call volume peaks between 3 PM and 6 PM on weekdays.
-- Fridays show the highest average call volume across categories.
-- Some zip codes consistently show higher emergency activity than others.
+## How did the mix of calls change?
 
-## Dataset
+Emergency medical services (EMS) accounted for the most calls overall. Traffic led from 5 to 6 p.m., making up **48% of calls** compared with 36.4% across the other weekday hours combined.
 
-- Source: [Kaggle - 911 Calls Dataset](https://www.kaggle.com/datasets/mchirico/montcoalert)
-- Geography: Montgomery County, Pennsylvania
-- Records: approximately 660,000 911 call records
-- Fields: `lat`, `lng`, `desc`, `zip`, `title`, `timeStamp`, `twp`, `addr`, `e`
+| Call type | 5–6 p.m. calls | 5–6 p.m. share | Share at other hours |
+| --- | ---: | ---: | ---: |
+| Traffic | 2,413 | 48.0% | 36.4% |
+| EMS | 1,903 | 37.9% | 49.0% |
+| Fire | 708 | 14.1% | 14.6% |
 
-## Analysis Included
+Of those 2,413 traffic calls, 1,787 reported vehicle accidents and 422 reported disabled vehicles. Multiple calls could refer to the same incident.
 
-- Emergency category breakdowns across EMS, Traffic, and Fire calls
-- Time-based trends by hour, day of week, and month
-- Geographic patterns by township and zip code
-- Visual exploration using Matplotlib and Seaborn
+## Which records did I use?
 
-## Tech Stack
+I used the copy of the [Montgomery County 911 dataset](https://www.kaggle.com/datasets/mchirico/montcoalert) included in this repo. It covers **December 10, 2015 through August 24, 2016**.
 
-| Tool | Purpose |
-|---|---|
-| Python 3 | Core programming language |
-| pandas | Data cleaning and analysis |
-| Matplotlib | Static visualizations |
-| Seaborn | Statistical visualizations |
-| Jupyter Notebook | Interactive analysis environment |
+- I counted each row once, including the 43 calls without a township.
+- The file starts at 5:40 p.m. and ends at 11:17 a.m. I excluded those two partial dates from time comparisons, leaving **99,245 calls across 257 dates**. Of those calls, 73,773 fell on weekdays.
+- I found five gaps of at least two hours between records. Even after excluding the dates those gaps touched, 5–6 p.m. still led.
 
-## Project Structure
+The notebook also compares days of the week, tracks calls by calendar month and shows which townships and ZIP codes had the most calls.
 
-```text
-Emergency-911-Calls/
-├── Emergency - 911 Calls.ipynb
-├── requirements.txt
-└── README.md
-```
+## Run it locally
 
-## Getting Started
+I used Python 3.12. The CSV is included.
 
 ```bash
 git clone https://github.com/dhrxv8/Emergency-911-Calls.git
 cd Emergency-911-Calls
-pip install -r requirements.txt
-jupyter notebook "Emergency - 911 Calls.ipynb"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m notebook "Emergency - 911 Calls.ipynb"
 ```
 
-## Author
+On Windows, use `py -3.12 -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell.
 
-Dhruv Rao - [GitHub](https://github.com/dhrxv8)
+In Jupyter, select **Run → Run All Cells**. The notebook recreates the chart above in `assets/weekday-calls.png`.
